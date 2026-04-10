@@ -4,7 +4,7 @@ Action support requires **both** the patched ROS-TCP-Endpoint and the patched RO
 
 ## 1. Install the patched ROS-TCP-Endpoint
 
-The stock `main-ros2` endpoint cannot bridge ROS2 Actions because `rclpy.action.ActionServer`/`ActionClient` use a different DDS endpoint kind than plain services. The patched endpoint adds dedicated Action syscommands.
+The stock `main-ros2` endpoint cannot bridge ROS 2 Actions because `rclpy.action.ActionServer`/`ActionClient` use a different DDS endpoint kind than plain services. The patched endpoint adds dedicated Action syscommands.
 
 ```bash
 cd ~/ros2_ws/src
@@ -65,7 +65,7 @@ For each `.action` file, the generator produces:
 - `FibonacciResult.cs` — the Result message
 - `FibonacciFeedback.cs` — the Feedback message
 - `FibonacciFeedbackMessage.cs` — the FeedbackMessage wrapper (UUID + Feedback), needed for Action client feedback routing. Automatically registers both the short name and the `/action/` variant.
-- ROS1-style wrapper classes (ActionGoal, ActionResult, ActionFeedback, Action) — not needed for ROS2 Actions but generated for backwards compatibility
+- ROS1-style wrapper classes (ActionGoal, ActionResult, ActionFeedback, Action) — not needed for ROS 2 Actions but generated for backwards compatibility
 
 ### Alternative: hand-written classes
 
