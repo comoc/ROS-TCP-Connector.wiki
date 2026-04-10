@@ -1,6 +1,6 @@
 # Action Server
 
-Implement a ROS2 action server in Unity that can be called from any ROS2 action client.
+Implement a ROS 2 action server in Unity that can be called from any ROS 2 action client.
 
 ## Quick Start
 
@@ -58,7 +58,7 @@ public class MyActionServer : MonoBehaviour
 }
 ```
 
-## Testing from ROS2
+## Testing from ROS 2
 
 ```bash
 ros2 action send_goal /unity_fibonacci \
@@ -85,15 +85,15 @@ Creates an action server and registers it with the endpoint via `__action_server
 
 ### `server.GoalReceived` event
 
-Fired when a ROS2 action client sends a goal. Receives the deserialized goal and a `ActionServerGoalHandle`.
+Fired when a ROS 2 action client sends a goal. Receives the deserialized goal and a `ActionServerGoalHandle`.
 
 ### `handle.PublishFeedback(feedback)`
 
-Publishes feedback for this goal. Can be called multiple times during execution. The endpoint forwards it to the ROS2 action client via `goal_handle.publish_feedback()`.
+Publishes feedback for this goal. Can be called multiple times during execution. The endpoint forwards it to the ROS 2 action client via `goal_handle.publish_feedback()`.
 
 ### `handle.SetResult(result)`
 
-Sends the final result and completes the goal. The endpoint's `execute_callback` unblocks, calls `goal_handle.succeed()`, and returns the result to the ROS2 client.
+Sends the final result and completes the goal. The endpoint's `execute_callback` unblocks, calls `goal_handle.succeed()`, and returns the result to the ROS 2 client.
 
 **Important**: Call `SetResult` exactly once per goal. After this call, the goal handle should not be used again.
 
