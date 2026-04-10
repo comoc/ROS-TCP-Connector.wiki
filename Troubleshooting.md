@@ -18,7 +18,7 @@
 [ERROR] Action server /fibonacci not available (waited 10s — is the server running?)
 ```
 
-**Cause**: The ROS2 action server is not running, or DDS discovery hasn't completed yet.
+**Cause**: The ROS 2 action server is not running, or DDS discovery hasn't completed yet.
 
 **Fix**:
 1. Ensure the action server is running: `ros2 action list` should show `/fibonacci`
@@ -44,7 +44,7 @@ Exception: No registered publisher on topic /fibonacci for type ...
 Inconsistent declaration of topic '/fibonacci/_action/feedback': was '...Fibonacci_FeedbackMessage', switching to '.../action/Fibonacci_FeedbackMessage'.
 ```
 
-**Cause**: The endpoint's `__topic_list` reports the feedback topic with the full ROS2 type path (including `/action/`), which differs from the type name used during `__subscribe`. This is cosmetic.
+**Cause**: The endpoint's `__topic_list` reports the feedback topic with the full ROS 2 type path (including `/action/`), which differs from the type name used during `__subscribe`. This is cosmetic.
 
 **Fix**: This is a harmless warning. Feedback still works correctly. The `FibonacciFeedbackMessage` class registers both type name variants to handle this.
 
