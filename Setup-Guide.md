@@ -50,19 +50,26 @@ Add to `Packages/manifest.json`:
 2. Set **ROS IP Address** to the machine running the endpoint (e.g. `127.0.0.1` for localhost, or your ROS machine's IP)
 3. Set **ROS Port** to `10000` (default)
 
-## 4. Generate or write Action message classes
+## 4. Generate Action message classes
 
-Unity needs C# message classes for your Action type. Currently, the MessageGeneration tool does not support `.action` files, so you need to write them by hand.
+The patched ROS-TCP-Connector's **Generate ROS Messages** tool now supports `.action` files.
 
-For each Action (e.g. `Fibonacci`), you need:
-- `FibonacciGoal` — the Goal message
-- `FibonacciResult` — the Result message
-- `FibonacciFeedback` — the Feedback message
-- `FibonacciFeedbackMessage` — the FeedbackMessage wrapper (UUID + Feedback), needed for feedback routing
+### Using the generator
 
-See the included `Runtime/Messages/ActionTutorialsInterfaces/action/` for a complete example.
+1. In Unity, go to **Robotics → Generate ROS Messages...**
+2. Browse to a directory containing `.action` files (e.g. `action_tutorials_interfaces/action/`)
+3. Click **Build**
 
-### Key points for hand-written message classes
+For each `.action` file, the generator produces:
+- `FibonacciGoal.cs` — the Goal message
+- `FibonacciResult.cs` — the Result message
+- `FibonacciFeedback.cs` — the Feedback message
+- `FibonacciFeedbackMessage.cs` — the FeedbackMessage wrapper (UUID + Feedback), needed for Action client feedback routing. Automatically registers both the short name and the `/action/` variant.
+- ROS1-style wrapper classes (ActionGoal, ActionResult, ActionFeedback, Action) — not needed for ROS2 Actions but generated for backwards compatibility
+
+### Alternative: hand-written classes
+
+If you prefer to write message classes manually, see `Runtime/Messages/ActionTutorialsInterfaces/action/` for a complete example. Key points:
 
 - Inherit from `Message`
 - Set `RosMessageName` to the rclpy-style name (e.g. `action_tutorials_interfaces/Fibonacci_Goal`)
