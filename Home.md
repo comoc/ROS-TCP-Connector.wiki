@@ -7,5 +7,6 @@ This fork adds **ROS2 Action client and server support** to Unity's ROS-TCP-Conn
 - [[Setup Guide]] — How to install the patched endpoint and connector
 - [[Action Client]] — Sending goals from Unity to a ROS2 action server
 - [[Action Server]] — Implementing an action server in Unity
+- [[Examples]] — Complete copy-paste ready code examples (client, server, feedback, timeout)
 - [[API Reference]] — ROSActionClient, ROSActionServer, ActionGoalHandle classes
 - [[Troubleshooting]] — Common issues and solutions
