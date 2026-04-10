@@ -45,7 +45,7 @@ public class FibonacciClient : MonoBehaviour
 }
 ```
 
-**ROS2 side:**
+**ROS 2 side:**
 ```bash
 ros2 run action_tutorials_py fibonacci_action_server
 ```
@@ -118,7 +118,7 @@ Done: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
 
 ## Example 3: Fibonacci Action Server
 
-Unity implements the action server. ROS2 clients can send goals.
+Unity implements the action server. ROS 2 clients can send goals.
 
 ```csharp
 using System.Collections;
@@ -177,13 +177,13 @@ public class FibonacciServer : MonoBehaviour
 }
 ```
 
-**Test from ROS2:**
+**Test from ROS 2:**
 ```bash
 ros2 action send_goal /unity_fibonacci \
     action_tutorials_interfaces/action/Fibonacci "{order: 5}" --feedback
 ```
 
-**Expected ROS2 output:**
+**Expected ROS 2 output:**
 ```
 Sending goal: order: 5
 Goal accepted with ID: ...
