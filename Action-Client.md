@@ -1,6 +1,6 @@
 # Action Client
 
-Send goals from Unity to a ROS2 action server and receive feedback + results.
+Send goals from Unity to a ROS 2 action server and receive feedback + results.
 
 ## Quick Start
 
@@ -54,7 +54,7 @@ public class MyActionClient : MonoBehaviour
 
 ### `ROSConnection.CreateActionClient<TGoal, TResult, TFeedback>(actionName, actionType)`
 
-Creates an action client. The `actionType` parameter is the ROS2 action type name without the `_Goal`/`_Result` suffix (e.g. `"action_tutorials_interfaces/Fibonacci"`).
+Creates an action client. The `actionType` parameter is the ROS 2 action type name without the `_Goal`/`_Result` suffix (e.g. `"action_tutorials_interfaces/Fibonacci"`).
 
 If `actionType` is omitted, it's derived from `TGoal.RosMessageName` by stripping the `_Goal` suffix.
 
@@ -81,7 +81,7 @@ Fires each time the action server publishes feedback for this goal.
 ## Prerequisites
 
 1. The patched endpoint must be running (see [[Setup Guide]])
-2. A ROS2 action server must be running:
+2. A ROS 2 action server must be running:
    ```bash
    ros2 run action_tutorials_py fibonacci_action_server
    ```
