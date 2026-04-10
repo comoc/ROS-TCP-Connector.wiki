@@ -1,6 +1,6 @@
 # ROS-TCP-Connector — Action Support
 
-This fork adds **ROS 2 Action client and server support** to Unity's ROS-TCP-Connector. Actions enable long-running tasks with feedback (e.g. navigation, manipulation) — a key ROS2 communication pattern alongside topics and services.
+This fork adds **ROS 2 Action client and server support** to Unity's ROS-TCP-Connector. Actions enable long-running tasks with feedback (e.g. navigation, manipulation) — a key ROS 2 communication pattern alongside topics and services.
 
 ## Pages
 
