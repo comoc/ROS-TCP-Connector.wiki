@@ -11,7 +11,7 @@ public ROSActionClient<TGoal, TResult, TFeedback> CreateActionClient<TGoal, TRes
 
 | Parameter | Type | Description |
 |---|---|---|
-| `actionName` | `string` | The ROS2 action name (e.g. `"/fibonacci"`) |
+| `actionName` | `string` | The ROS 2 action name (e.g. `"/fibonacci"`) |
 | `actionType` | `string` | Optional. The action type (e.g. `"action_tutorials_interfaces/Fibonacci"`). If omitted, derived from `TGoal.RosMessageName` by stripping `_Goal`. |
 
 ### `CreateActionServer<TGoal, TResult, TFeedback>(actionName, actionType?)`
